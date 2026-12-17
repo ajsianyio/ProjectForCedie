@@ -1,0 +1,129 @@
+.ks-panel {
+  width: min(100%, 34rem);
+  margin: 1rem auto 0;
+  color: var(--ink);
+}
+.ks-panel *, .ks-panel *::before, .ks-panel *::after { box-sizing: border-box; }
+.ks-sr {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+.ks-actions { display: flex; justify-content: center; margin: 1.35rem 0 .3rem; }
+.ks-status:empty, .ks-result:empty { display: none; }
+.ks-status { margin: .5rem auto; font-size: .9rem; color: var(--muted); }
+.ks-panel :where(button, input, summary):focus-visible { outline: 3px solid var(--teal); outline-offset: 4px; }
+.ks-panel button:disabled { cursor: default; opacity: .65; }
+
+/* Cassette with a printed paper label, clear tape window, and two moving spools. */
+.ks-tape {
+  position: relative; width: min(100%, 20rem); aspect-ratio: 1.62; margin: .45rem auto 1.25rem;
+  padding: min(1.15rem, 5%) min(1.25rem, 5%) 0;
+  border: 1px solid #394c47; border-radius: 1rem;
+  background: radial-gradient(circle at 5% 8%, #53645a 2px, #ede2c6 3px, transparent 4px),
+    radial-gradient(circle at 95% 8%, #53645a 2px, #ede2c6 3px, transparent 4px),
+    radial-gradient(circle at 5% 92%, #53645a 2px, #ede2c6 3px, transparent 4px),
+    radial-gradient(circle at 95% 92%, #53645a 2px, #ede2c6 3px, transparent 4px),
+    linear-gradient(155deg, #a7bca6, #78978a);
+  box-shadow: inset 0 0 0 4px #b5c5ad, inset 0 -.45rem .35rem #587168, 0 .4rem .7rem #39302425;
+}
+.ks-tape-face {
+  height: 72%; padding: 5% 7%; border-radius: .55rem; border: 1px solid #52665b;
+  background: linear-gradient(to bottom, #f2e5c6 0 56%, #a74646 56% 61%, #df9964 61% 66%, #dfbc71 66% 71%, #f2e5c6 71%);
+}
+.ks-tape-label { display: flex; align-items: center; gap: .6rem; color: #513433; padding-bottom: 3%; }
+.ks-side { border: 1px solid #7e5550; font: bold .65rem/1.3 monospace; padding: 0 .23rem; }
+.ks-mix { font: italic clamp(.95rem, 4vw, 1.3rem)/1.2 Georgia, serif; }
+.ks-tape-window {
+  width: 77%; height: 49%; margin: 0 auto; display: flex; align-items: center; justify-content: space-between;
+  padding: 0 2%; border: 2px solid #7a806c; border-radius: 2rem; background: #3a4441;
+}
+.ks-reel {
+  height: 86%; aspect-ratio: 1; flex: none; border: 2px solid #c7bb91; border-radius: 50%;
+  background: radial-gradient(circle, #3a4441 0 17%, transparent 19%), repeating-conic-gradient(#d9cba5 0 37deg, #685d50 38deg 59deg);
+}
+.ks-film { width: 32%; height: 55%; border: 1px solid #b8a88d; background: linear-gradient(#b5a486 0 40%, #625646 40%); }
+.ks-head {
+  position: absolute; bottom: 0; left: 21%; width: 58%; height: 20%;
+  border-top: 1px solid #657e70; clip-path: polygon(8% 0, 92% 0, 100% 100%, 0 100%);
+  background: radial-gradient(circle at 21% 69%, #44524e 0 3%, transparent 4%),
+    radial-gradient(circle at 79% 69%, #44524e 0 3%, transparent 4%), #99b09d;
+}
+.ks-tape.is-playing .ks-reel { animation: ks-rotate 2.6s infinite linear; }
+@keyframes ks-rotate { to { transform: rotate(360deg); } }
+.ks-transport {
+  display: flex; align-items: center; gap: .7rem; margin: 0 auto; max-width: 24rem; font-size: .85rem;
+}
+.ks-play {
+  display: inline-flex; align-items: center; gap: .45rem; font-size: .8rem; line-height: 1.2;
+  font-family: inherit; font-weight: 600; white-space: nowrap; color: var(--teal); background: transparent;
+  border: 1px solid var(--line); border-radius: .4rem; min-height: 44px; padding: .45rem .7rem; cursor: pointer;
+}
+.ks-play::before { content: ''; width: .65rem; height: .75rem; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.ks-play.is-playing::before { clip-path: polygon(0 0, 36% 0, 36% 100%, 0 100%, 0 0, 62% 0, 100% 0, 100% 100%, 62% 100%, 62% 0); }
+.ks-track { display: flex; align-items: center; min-width: 2rem; flex: 1; }
+.ks-scrub { width: 100%; margin: 0; min-height: 32px; accent-color: var(--teal); cursor: pointer; }
+.ks-time { font: .68rem/1.2 ui-monospace, monospace; color: var(--muted); white-space: nowrap; }
+.ks-transcript { margin: .75rem auto 0; max-width: 24rem; text-align: left; }
+.ks-transcript summary { cursor: pointer; width: fit-content; padding: .6rem 0; color: var(--teal); font-size: .88rem; }
+.ks-transcript p { margin: 0; color: var(--ink); line-height: 1.6; text-align: left; white-space: pre-line; }
+
+/* A folded envelope stamped with a wax seal. */
+.ks-envelope {
+  display: block; border: 0; padding: .5rem 0; margin: 0 auto; width: min(100%, 19rem);
+  font: inherit; color: var(--teal); background: transparent; cursor: pointer;
+}
+.ks-envelope-front {
+  display: block; position: relative; width: 100%; aspect-ratio: 1.66; border: 1px solid #bcab91;
+  background: linear-gradient(33deg, #ede0c4 0 48%, #cdbb9d 49%, transparent 49.6%) left bottom / 50.2% 100% no-repeat,
+    linear-gradient(-33deg, #ede0c4 0 48%, #cdbb9d 49%, transparent 49.6%) right bottom / 50.2% 100% no-repeat, #e8d7b7;
+  box-shadow: 0 .3rem .85rem #5f452b24; transform: rotate(-2deg); transition: transform .2s;
+}
+.ks-envelope:hover .ks-envelope-front { transform: translateY(-2px) rotate(0); }
+.ks-envelope-front::before, .ks-flap {
+  content: ''; position: absolute; inset: 0 0 auto; height: 65%; clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+.ks-envelope-front::before { background: #bfa987; transform: translateY(2px); }
+.ks-flap { background: linear-gradient(165deg, #f5e8ce, #ebdabb); }
+.ks-seal {
+  display: grid; place-items: center; position: absolute; top: 57%; left: 50%; transform: translate(-50%, -50%);
+  width: 2.8rem; height: 2.7rem; color: #f4bcab; background: radial-gradient(ellipse at 40% 35%, #b45e62, #853a45 70%);
+  border: 2px solid #964650; box-shadow: inset 0 0 0 2px #b06365, .07rem .14rem .2rem #74554665;
+  border-radius: 46% 52% 43% 53%; font: 1.1rem/1 Georgia, serif;
+}
+.ks-envelope-tag { display: block; margin-top: 1.15rem; text-decoration: underline; text-underline-offset: .25em; font-size: .95rem; }
+.ks-letter {
+  position: relative; max-width: 27rem; margin: 0 auto; padding: clamp(1.25rem, 4vw, 2.25rem);
+  border: 1px solid #d3c5ac; background: linear-gradient(110deg, #fff9ea, #fbf4e4); text-align: left;
+  box-shadow: 3px 4px 0 -1px #e8ddc5, 3px 4px 0 #cdc1a7; animation: ks-unfold .35s ease-out;
+}
+.ks-letter::before { content: ''; position: absolute; left: 0; right: 0; top: 47%; height: 1px; background: #b8a78c1a; }
+.ks-letter p { position: relative; font: 1rem/1.7 Georgia, serif; margin: .8rem 0; color: var(--ink); white-space: pre-line; }
+.ks-letter .ks-greeting, .ks-letter .ks-signature { font: italic 1.5rem/1.35 Georgia, serif; color: var(--red); margin: 0 0 1rem; }
+.ks-letter .ks-signature { margin: 1.2rem 0 0; font-size: 1.25rem; }
+@keyframes ks-unfold { from { opacity: .35; transform: translateY(.35rem); } }
+
+/* The drawing drum issues one personal gift ticket. */
+.ks-dispenser {
+  max-width: 20rem; margin: .5rem auto; padding: .85rem clamp(.75rem, 3vw, 1.2rem) .9rem;
+  border: 1px solid #48625a; border-radius: 1.15rem 1.15rem .55rem .55rem;
+  background: linear-gradient(140deg, #a2b8a9, #688b7f);
+  box-shadow: inset 0 0 0 4px #abc1b0, inset 0 -.5rem .4rem #516d62, 0 .5rem .65rem #4e423524;
+}
+.ks-machine-trim { display: flex; align-items: center; justify-content: space-between; margin-bottom: .55rem; }
+.ks-machine-trim i { width: .4rem; height: .4rem; background: linear-gradient(135deg, #d8ccae 40%, #61685a 41% 54%, #d8ccae 55%); border-radius: 50%; }
+.ks-machine-label { color: #2c473f; font: 700 .72rem/1.4 ui-monospace, monospace; text-transform: uppercase; letter-spacing: .15em; }
+.ks-ticket-window { border: .25rem solid #40584f; border-radius: .45rem; overflow: hidden; background: #eddfbe; }
+.ks-ticket-roll { display: block; text-align: center; }
+.ks-ticket-edge { display: block; height: .68rem; background: linear-gradient(#b3a78c, #ebdbb7); border-bottom: 1px dashed #9d8d72; }
+.ks-ticket-edge:last-child { border-top: 1px dashed #9d8d72; border-bottom: 0; transform: rotate(180deg); }
+.ks-ticket-current { display: grid; align-items: center; min-height: 4.4rem; padding: .5rem; font: italic clamp(1.2rem, 4vw, 1.65rem)/1.18 Georgia, serif; color: #713d40; background: #f5e8ca; overflow-wrap: anywhere; }
+.ks-machine-slot { width: 42%; height: .35rem; margin: .8rem auto 0; border-radius: .5rem; background: #465e53; box-shadow: 0 1px #b5c8b5; }
+.is-spinning .ks-ticket-current { animation: ks-pull .15s ease-out infinite; }
+@keyframes ks-pull { from { transform: translateY(-.13rem); opacity: .7; } to { transform: translateY(.13rem); } }
+.ks-result { text-align: center; max-width: 29rem; margin: 1.25rem auto 0; }
+.ks-gift-photo { display: block; width: min(100%, 11rem); max-height: 12.5rem; object-fit: contain; margin: .3rem auto 1rem; }
+.ks-prize-title { font: italic 1.55rem/1.3 Georgia, serif; color: var(--red); margin: 0 0 .5rem; }
+.ks-result p { line-height: 1.5; margin: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .ks-panel *, .ks-panel *::before, .ks-panel *::after { animation: none !important; transition: none !important; }
+}
